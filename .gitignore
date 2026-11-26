@@ -7,8 +7,6 @@ coverage/
 *.log
 npm-debug.log*
 
-# Local configuration and generated files
-dist/
 .env
 .env.*
 !.env.example

@@ -1,19 +1,17 @@
 import { normalizeRequestPayload } from './schema.js';
 
-/**
- * Pi >= 1.2.0 exposes before_provider_request AFTER OpenAI tool conversion
- * and BEFORE the HTTP request. No tool re-registration or global patching.
- */
 export default function schemaCompat(pi) {
   const stats = { requests: 0, patchedRequests: 0, tools: 0, schemaObjects: 0 };
 
   pi.on('before_provider_request', (event) => {
     const result = normalizeRequestPayload(event.payload);
-    stats.requests++;
-    if (result.added === 0) return undefined;
-    stats.patchedRequests++;
+    stats.requests += 1;
+
+    if (result.normalized === 0) return undefined;
+
+    stats.patchedRequests += 1;
     stats.tools += result.toolsChanged;
-    stats.schemaObjects += result.added;
+    stats.schemaObjects += result.normalized;
     return result.value;
   });
 

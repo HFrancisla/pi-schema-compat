@@ -2,18 +2,18 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-A small [Pi](https://github.com/earendil-works/pi) extension that fixes `Invalid schema for function '...': null is not of type "array"` errors from some strict OpenAI-compatible gateways.
+A small [Pi](https://github.com/earendil-works/pi) extension that fixes `Invalid schema for function '...': null is not of type "array"` errors from OpenAI-compatible gateways that require an explicit `required` array on object schemas.
 
 ## What It Does
 
 - Uses Pi's `before_provider_request` hook to normalize Chat Completions tool schemas before HTTP requests are sent.
-- Adds `"required": []` to JSON Schema object nodes missing a valid `required` array, including nested schemas.
+- Adds `"required": []` to JSON Schema object nodes missing an array-valued `required`, including nested schemas.
 - Preserves existing required fields without replacing tools, changing conversations, or logging prompt data.
 - Leaves other request formats and unrelated gateway incompatibilities untouched.
 
 ## Install
 
-Requires Pi >=1.2.0:
+Requires Pi >=1.6.1 and Node.js >=22.19.0:
 
 ```bash
 pi install npm:@hfrancisla/pi-schema-compat
@@ -32,11 +32,9 @@ npm run verify       # Syntax check and tests
 npm pack --dry-run   # Inspect publish contents
 ```
 
-There is no build step or runtime dependency. See [VALIDATION.md](VALIDATION.md) for the local mock-gateway verification report.
+There is no build step or runtime dependency.
 
 ## Release
-
-Version: **0.1.0**.
 
 ```bash
 npm publish --access public
